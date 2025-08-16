@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personalized Recipe Generator</title>
+    <link rel="stylesheet" href="{% static 'recipes/css/styles.css' %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+  </head>
+  
+<body>
+  <div class="container">
+    <header>
+      <h1>Personalized Recipe Generator</h1>
+      <p class="subtitle">Create custom recipes based on your ingredients and preferences</p>
+    </header>
+    
+    <main>
+      <section class="input-section">
+        <h2>Your Ingredients & Preferences</h2>
+        <form id="recipeForm">
+          <div class="form-group">
+            <label for="ingredients">Ingredients You Have</label>
+            <textarea id="ingredients" name="ingredients" placeholder="Enter ingredients separated by commas"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Dietary Restrictions</label>
+            <div class="pill-container" id="dietaryRestrictions">
+              <div class="pill selected" data-value="None">None</div>
+              <div class="pill" data-value="Vegetarian">Vegetarian</div>
+              <div class="pill" data-value="Vegan">Vegan</div>
+              <div class="pill" data-value="Gluten-Free">Gluten-Free</div>
+              <div class="pill" data-value="Dairy-Free">Dairy-Free</div>
+              <div class="pill" data-value="Keto">Keto</div>
+              <div class="pill" data-value="Paleo">Paleo</div>
+              <div class="pill" data-value="Low-Carb">Low-Carb</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cuisine Type</label>
+            <div class="pill-container" id="cuisineType">
+              <div class="pill selected" data-value="Any">Any</div>
+              <div class="pill" data-value="Italian">Italian</div>
+              <div class="pill" data-value="Mexican">Mexican</div>
+              <div class="pill" data-value="Chinese">Chinese</div>
+              <div class="pill" data-value="Indian">Indian</div>
+              <div class="pill" data-value="Thai">Thai</div>
+              <div class="pill" data-value="Japanese">Japanese</div>
+              <div class="pill" data-value="Mediterranean">Mediterranean</div>
+              <div class="pill" data-value="American">American</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mealType">Meal Type</label>
+            <select id="mealType" name="mealType">
+              <option value="Any">Any</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Snack">Snack</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cookingTime">Max Cooking Time (minutes)</label>
+            <input type="number" id="cookingTime" name="cookingTime" min="5" max="180" value="30">
+          </div>
+
+          <div class="form-group">
+            <label for="skillLevel">Cooking Skill Level</label>
+            <select id="skillLevel" name="skillLevel">
+              <option value="Any">Any</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+
+          <button type="submit" class="button">
+            <span>Generate Recipe</span>
+          </button>
+          <div id="error" class="error"></div>
+        </form>
+      </section>
+
+      <section class="recipe-section">
+        <h2>Your Personalized Recipe</h2>
+        <div id="recipeContent" class="recipe-content">
+          <p>Your recipe will appear here after generation.</p>
+        </div>
+        <div id="loading" class="loading" style="display: none;">
+          <div class="spinner"></div>
+          <p>Creating your personalized recipe...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by Gemini API | Created for recipe enthusiasts</p>
+    </footer>
+  </div>
+
+  <script src="{% static 'recipes/js/script.js' %}"></script>
+</body>
+</html>

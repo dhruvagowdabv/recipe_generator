@@ -1,0 +1,216 @@
+:root {
+    --primary: #4CAF50;
+    --primary-dark: #388E3C;
+    --primary-light: #C8E6C9;
+    --accent: #FF9800;
+    --text: #333;
+    --text-light: #666;
+    --background: #f9f9f9;
+    --card: #fff;
+    --border: #ddd;
+  }
+  
+  /* Overall body styling */
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+  }
+  
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Header styling */
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+  }
+  
+  header h1 {
+    color: var(--primary-dark);
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-top: 10px;
+  }
+  
+  /* Main content layout */
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex: 1;
+  }
+  
+  @media (min-width: 768px) {
+    main {
+      flex-direction: row;
+    }
+  }
+  
+  /* Input and Recipe Sections */
+  .input-section,
+  .recipe-section {
+    background-color: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1;
+  }
+  
+  .recipe-section {
+    position: relative;
+  }
+  
+  /* Headings inside sections */
+  h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+  
+  /* Form groups */
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  
+  input[type="text"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #fff;
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  
+  /* Pill container (for dietary restrictions, cuisine, etc.) */
+  .pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .pill {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .pill.selected {
+    background-color: var(--primary);
+    color: #fff;
+  }
+  
+  /* Button styling */
+  .button {
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .button:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  /* Error messages */
+  .error {
+    color: #f44336;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+  
+  /* Recipe content styling */
+  .recipe-content {
+    line-height: 1.8;
+    min-height: 200px; /* Ensure there's space even before content loads */
+  }
+  
+  .recipe-content p {
+    margin-bottom: 10px;
+  }
+  
+  /* Loading overlay */
+  .loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    z-index: 10;
+  }
+  
+  /* Spinner animation */
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--primary-light);
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Footer styling */
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  
